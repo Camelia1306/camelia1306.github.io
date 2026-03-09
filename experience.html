@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV - EXPerience</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="site-wrapper">
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-button">Back Home!</a>
+        </nav>
+
+        <main class="content-area">
+            
+            <header class="content-header">
+                <div class="header-text">
+                    <h1>Experience</h1>
+                    <h2>My Professional Journey - Until now!</h2>
+                </div>
+                <div class="image-placeholder">
+                    <span>I promise I'll fill this with a pretty photo</span> 
+                </div>
+            </header>
+
+            <section class="introduction-box">
+                <div class="header-group">
+                <h3>Internship no.1 </h3>
+                <h4>UBBTechTransfer </h4>
+                </div>
+                <p> I spent an amazing few weeks exploring Cluj-Napoca, 
+                    visiting local sites and talking directly with people to understand the challenges they face. 
+                    Between those visits, I took workshops on business and creative problem-solving, 
+                    which helped me turn our observations into a real plan. 
+                    Alongside a great team of IT, Business, and Psych students, 
+                    we brainstormed and built a prototype to help solve the issues we saw firsthand.
+
+                    We tackled a real-world challenge: helping a local business digitize their entire physical archive, 
+                    coming up with a handmade machine to convert old media (like DVDs and cassettes) directly to the cloud. 
+
+                    It was a wonderful way to learn how to listen first and then build something that actually helps.               
+                </p>
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+    const pageName = "experience"; 
+
+    let visited = JSON.parse(localStorage.getItem('visited_cv_pages')) || [];
+
+    if (!visited.includes(pageName)) {
+        visited.push(pageName);
+        localStorage.setItem('visited_cv_pages', JSON.stringify(visited));
+    }
+</script>
+
+</body>
+
+</html>
+

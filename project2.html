@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV - Project 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="site-wrapper">
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-button">Back Home!</a>
+        </nav>
+
+        <main class="content-area">
+            
+            <header class="content-header">
+                <div class="header-text">
+                    <h1>Project no.2</h1>
+                    <h2>Educational Geography Game (Godot)</h2>
+                </div>
+                <div class="image-placeholder">
+                    <span>I promise I'll fill this with a pretty photo</span> 
+                </div>
+            </header>
+
+            <section class="introduction-box">
+                <p>
+I spent some time in GDScript building an educational world for younger students to explore. 
+I designed interactive map challenges and a level system that kept things exciting as they learned. 
+From picking out the right sound effects to designing the buttons, 
+I wanted to make sure the game felt polished and intuitive for a kid. 
+It was all about blending solid logic with a bit of a spark!                </p>
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+    const pageName = "project2"; 
+
+    let visited = JSON.parse(localStorage.getItem('visited_cv_pages')) || [];
+
+    if (!visited.includes(pageName)) {
+        visited.push(pageName);
+        localStorage.setItem('visited_cv_pages', JSON.stringify(visited));
+    }
+</script>
+
+</body>
+
+</html>
+

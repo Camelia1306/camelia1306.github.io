@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV - Project 3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="site-wrapper">
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-button">Back Home!</a>
+        </nav>
+
+        <main class="content-area">
+            
+            <header class="content-header">
+                <div class="header-text">
+                    <h1>Project no.3</h1>
+                    <h2>Patients and Appointments Manager</h2>
+                </div>
+                <div class="image-placeholder">
+                    <span>I promise I'll fill this with a pretty photo</span> 
+                </div>
+            </header>
+
+            <section class="introduction-box">
+                <p>
+This was my first "big" step into full-system building! 
+I created a manager for medical appointments that handles everything from patient records to 
+tracking how often people visit. 
+I focused on making the interface look good on any screen and set up a storage system so no data would ever get lost. 
+It was a great way to learn how to keep a lot of moving parts organized and reliable.                </p>
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+    const pageName = "project3"; 
+
+    let visited = JSON.parse(localStorage.getItem('visited_cv_pages')) || [];
+
+    if (!visited.includes(pageName)) {
+        visited.push(pageName);
+        localStorage.setItem('visited_cv_pages', JSON.stringify(visited));
+    }
+</script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV - WIP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="site-wrapper">
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-button">Back Home!</a>
+        </nav>
+
+        <main class="content-area">
+            
+            <header class="content-header">
+                <div class="header-text">
+                    <h1>WIP - Work in Progress!</h1>
+                    <h2>Study with Thee </h2>
+                </div>
+                <div class="image-placeholder">
+                    <span>I promise I'll fill this with a pretty photo</span> 
+                </div>
+            </header>
+
+            <section class="introduction-box">
+                <p>
+                    For now - I have just a small idea - but! I'll come back and explain more about my app once i finish the scketch ...
+                </p>
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+    const pageName = "wip"; 
+
+    let visited = JSON.parse(localStorage.getItem('visited_cv_pages')) || [];
+
+    if (!visited.includes(pageName)) {
+        visited.push(pageName);
+        localStorage.setItem('visited_cv_pages', JSON.stringify(visited));
+    }
+</script>
+
+</body>
+
+</html>
+

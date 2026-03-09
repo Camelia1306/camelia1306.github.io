@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV - Project 1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="site-wrapper">
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-button">Back Home!</a>
+        </nav>
+
+        <main class="content-area">
+            
+            <header class="content-header">
+                <div class="header-text">
+                    <h1>Project no.1</h1>
+                    <h2>AfterSchool WebSite</h2>
+                </div>
+                <div class="image-placeholder">
+                    <span>I promise I'll fill this with a pretty photo</span> 
+                </div>
+            </header>
+
+            <section class="introduction-box">
+                <p>
+I worked with a small team of classmates to create a digital space for an AfterSchool community. 
+I really enjoyed designing the frontend and making sure the <it>vibe</it> of the site felt easy to navigate, 
+whether a parent was paying a bill or a student was checking their schedule. 
+I also made sure our "behind-the-scenes" tech was solid, 
+so the platform stayed reliable for the people who needed it every day.                
+</p>
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+    // Name of this specific page
+    const pageName = "project1"; 
+
+    // Get current progress
+    let visited = JSON.parse(localStorage.getItem('visited_cv_pages')) || [];
+
+    // If they haven't visited this page before, add it to the list
+    if (!visited.includes(pageName)) {
+        visited.push(pageName);
+        localStorage.setItem('visited_cv_pages', JSON.stringify(visited));
+    }
+</script>
+
+</body>
+
+</html>
+

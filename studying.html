@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My CV - Studying</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="site-wrapper">
+
+        <nav class="side-nav">
+            <a href="index.html" class="nav-button">Back Home!</a>
+        </nav>
+
+        <main class="content-area">
+            
+            <header class="content-header">
+                <div class="header-text">
+                    <h1>Studying</h1>
+                    <h2>My Educational Journey - Until now!</h2>
+                </div>
+                <div class="image-placeholder">
+                    <span>I promise I'll fill this with a pretty photo</span> 
+                </div>
+            </header>
+
+            <section class="introduction-box">
+                <div class="header-group">
+                <h3>University - Babes Bolyai University of CLuj Napoca </h3>
+                <h4>Bachelor degree in Mathematics & Computer Science </h4>
+                </div>
+                <p>
+- Building Software: I’ve focused on the practical side of tech, mastering Databases, OOP, and Advanced Programming 
+to create tools that actually work for people.</p>
+<p>
+- The Logic Side: I have a strong foundation in Linear Algebra, Calculus, and Geometry, 
+which helps me approach coding with a very structured mindset.
+</p>
+<p>
+- Thesis in Progress: Exploring Non-Euclidean Geometry. 
+My research focuses on how space behaves when we move beyond the "zero-curvature" flat plane. 
+It’s been incredible to realize that the geometry we use every day is just a small part of a much larger, more complex mathematical universe.
+   </p>
+            </section>
+
+        </main>
+
+    </div>
+
+<script>
+    const pageName = "studying"; 
+
+    let visited = JSON.parse(localStorage.getItem('visited_cv_pages')) || [];
+
+    if (!visited.includes(pageName)) {
+        visited.push(pageName);
+        localStorage.setItem('visited_cv_pages', JSON.stringify(visited));
+    }
+</script>
+
+</body>
+
+</html>
+

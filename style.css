@@ -1,0 +1,332 @@
+:root {
+    --bg-light-beige: #FFF6E8; 
+    --button-green: #BBFFAA; 
+    --button-blue: #8078ef;
+    --star-active: #FFFF00; 
+    --star-inactive: #FFFFDD; 
+    --border-gray: #CCCCCC;
+}
+
+* {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    color: #4b4694;
+    background-color: var(--bg-light-beige); 
+    /* display: flex; */
+    margin: 0;
+    padding: 0;
+    /* justify-content: center; 
+    min-height: auto; */
+}
+
+.p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+
+/* The main outer frame - on mobile it takes the full width */
+.site-wrapper {
+    background-color: var(--bg-light-beige);
+    width: 95%;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column; 
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: auto;
+}
+
+.side-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 10px;
+    padding: 20px;
+}
+
+.nav-button {
+    background-color: var(--button-blue);
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    display: block;
+}
+
+.content-area {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-header {
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.header-text h1 {
+    color: var(--button-blue);
+    font-size: 2rem;
+}
+
+.header-text h2 {
+    color: #4b4694 ;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.header-group {
+    padding: 10px;      
+    margin-bottom: 5px;
+}
+
+.header-group h3 {
+    margin: 10px; 
+}
+
+.header-group h4 {
+    margin: 10px 10px 10px 20px;          
+}
+
+.image-placeholder {
+    background-color: #CCCCCC; 
+    height: 150px; 
+    width: 100%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 15px;
+}
+
+/* --- Stars Section --- */
+.stars-section {
+    display: flex;
+    justify-content: start; 
+    gap: 10px;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.star {
+    color: #FFFFDD; 
+    transition: color 0.5s ease; 
+}
+
+.star.active {
+    color: #FFFF00; 
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.5); 
+}
+
+
+.introduction-box {
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--star-inactive); 
+    padding: 20px;
+    position: relative;
+    width: 95%;
+    box-sizing: border-box; 
+    border-radius: 12px;
+}
+
+.intro-line {
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 500;
+}
+
+.expand-button {
+    background: var(--button-blue);
+    color: #4b4694;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+    border-radius: 8px;
+}
+
+.expand-button:hover {
+    background: lightblue;
+}
+
+.questions {
+    overflow: hidden;
+    max-height: 0;      
+    opacity: 0;         
+    transition: max-height 0.5s ease-out, opacity 0.5s ease;
+    background-color: rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--star-inactive);     
+    padding: 20px;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box; 
+    width: 100%;  
+    margin: 0 auto;
+    border-radius: 12px;
+
+}
+
+.questions.is-visible {
+    max-height: 500px;  
+    opacity: 1;
+    padding: 20px;      
+}
+
+.qa-pair {
+    margin-bottom: 20px; /* Space between each Q&A set */
+}
+
+.question {
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #4b4694; 
+}
+
+.answer {
+    text-align: right;
+    font-style: italic;
+    color: #6a64c4; /* Slightly lighter shade for contrast */
+    padding-right: 10px;
+}
+
+.box-footer {
+    position: absolute;
+    bottom: -20px;
+    right: 10px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+#explosion-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    z-index: 9999; 
+}
+
+#completion-msg {
+    font-size: 1rem;
+    color: #4b4694;
+    margin-left: 15px;
+    align-self: center;
+    font-weight: bold;
+    font-style: italic;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media screen and (min-width: 1024px) {
+
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    /* --- Rearrange the whole page into two columns (Sidebar/Content) --- */
+    .site-wrapper {
+        display: grid;
+        grid-template-columns: 250px 1fr; 
+        max-width: 1280px; 
+        margin: auto; 
+        min-height: calc(100vh - 40px);
+        /* margin-top: 20px;
+        margin-bottom: 20px; */
+        box-shadow: 0px 10px 20px rgba(0,0,0,0.5); 
+        width: 100%;
+    }
+
+    /* --- Sidebar becomes a vertical list again --- */
+    .side-nav {
+        grid-template-columns: 1fr; 
+        border-right: 1px solid var(--border-gray);
+        align-content: start; 
+        padding-top: 40px;
+    }
+
+    /* --- Content Header Layout (Desktop row) --- */
+    .content-header {
+        flex-direction: row; 
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .image-placeholder {
+        width: 200px; 
+        height: 200px; 
+    }
+
+    .stars-section {
+        justify-content: start;
+        max-width: fit-content;
+        margin-bottom: 30px;
+    }
+
+    .introduction-box {
+        max-width: 60%; 
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .questions {
+        width: 60%;
+        margin: 0 auto;
+    }
+
+
+    /* :root {
+    --btn-bg: #6366f1;
+    --btn-shadow: #4338ca;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: #f8fafc;
+    overflow: hidden; 
+} */
+
+
+.squishy-button {
+    position: relative;
+    background: var(--button-blue); 
+    color: #555;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 lightblue; 
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    text-decoration: none;
+    display: block; 
+    padding: 15px;
+}
+
+.squishy-button:active {
+    transform: scale(0.95, 0.8) translateY(4px);
+    box-shadow: 0 0 0 #99cc88;
+}
+
+}
